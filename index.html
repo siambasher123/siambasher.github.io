@@ -1,36 +1,1074 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Siam Basher | CV</title>
+
+    <title>Siam Basher | Computer Science & Research</title>
+
+    <meta name="description"
+          content="Siam Basher — Computer Science undergraduate at KUET interested in Computer Vision, Machine Learning, Deep Learning and Generative AI.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        /* =========================
+           GLOBAL
+        ========================= */
+
+        :root {
+            --navy: #102a43;
+            --blue: #2563eb;
+            --blue-dark: #1d4ed8;
+            --text: #243b53;
+            --muted: #627d98;
+            --light: #f7f9fc;
+            --border: #e5e7eb;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            color: var(--text);
+            background: var(--white);
+            line-height: 1.65;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(1100px, 92%);
+            margin: auto;
+        }
+
+
+        /* =========================
+           NAVIGATION
+        ========================= */
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            background: rgba(255, 255, 255, 0.96);
+            border-bottom: 1px solid var(--border);
+
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            height: 68px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: "Source Serif 4", serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        .nav-links a {
+            transition: 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--blue);
+        }
+
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+            background: linear-gradient(
+                180deg,
+                #f7faff 0%,
+                #ffffff 100%
+            );
+
+            padding: 90px 0 80px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .eyebrow {
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--blue);
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-family: "Source Serif 4", serif;
+            font-size: clamp(3rem, 6vw, 4.8rem);
+            line-height: 1.05;
+            color: var(--navy);
+            margin-bottom: 18px;
+        }
+
+        .hero h2 {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: var(--text);
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            max-width: 680px;
+            color: var(--muted);
+            font-size: 1.02rem;
+        }
+
+        .hero-buttons {
+            margin-top: 30px;
+
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 11px 20px;
+
+            border-radius: 7px;
+
+            font-size: 0.9rem;
+            font-weight: 600;
+
+            transition: 0.2s ease;
+        }
+
+        .button-primary {
+            background: var(--navy);
+            color: white;
+        }
+
+        .button-primary:hover {
+            background: #173f63;
+            transform: translateY(-1px);
+        }
+
+        .button-secondary {
+            border: 1px solid #cbd5e1;
+            background: white;
+            color: var(--navy);
+        }
+
+        .button-secondary:hover {
+            border-color: var(--blue);
+            color: var(--blue);
+        }
+
+
+        /* =========================
+           PROFILE CARD
+        ========================= */
+
+        .profile-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 28px;
+
+            box-shadow: 0 12px 35px rgba(15, 23, 42, 0.07);
+        }
+
+        .profile-initial {
+            width: 76px;
+            height: 76px;
+
+            border-radius: 50%;
+
+            background: var(--navy);
+            color: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-family: "Source Serif 4", serif;
+            font-size: 2rem;
+            font-weight: 700;
+
+            margin-bottom: 20px;
+        }
+
+        .profile-card h3 {
+            color: var(--navy);
+            margin-bottom: 5px;
+        }
+
+        .profile-card p {
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
+
+        .profile-info {
+            margin-top: 20px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border);
+
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+
+        /* =========================
+           SECTIONS
+        ========================= */
+
+        section {
+            padding: 72px 0;
+        }
+
+        .section-light {
+            background: var(--light);
+        }
+
+        .section-heading {
+            margin-bottom: 34px;
+        }
+
+        .section-heading h2 {
+            font-family: "Source Serif 4", serif;
+            color: var(--navy);
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            max-width: 700px;
+        }
+
+
+        /* =========================
+           RESEARCH INTERESTS
+        ========================= */
+
+        .research-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .research-item {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 22px;
+            border-radius: 10px;
+        }
+
+        .research-item h3 {
+            font-size: 1rem;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+
+        .research-item p {
+            font-size: 0.87rem;
+            color: var(--muted);
+        }
+
+
+        /* =========================
+           RESEARCH / PROJECTS
+        ========================= */
+
+        .project {
+            padding: 25px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .project:last-child {
+            border-bottom: none;
+        }
+
+        .project-title {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .project h3 {
+            color: var(--navy);
+            font-size: 1.08rem;
+        }
+
+        .project-year {
+            color: var(--muted);
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+
+        .project-tech {
+            margin: 5px 0 8px;
+            color: var(--blue);
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .project p {
+            color: var(--muted);
+            font-size: 0.9rem;
+            max-width: 850px;
+        }
+
+
+        /* =========================
+           SKILLS
+        ========================= */
+
+        .skills {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px 45px;
+        }
+
+        .skill-row {
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .skill-row strong {
+            display: block;
+            color: var(--navy);
+            margin-bottom: 4px;
+        }
+
+        .skill-row span {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+
+        /* =========================
+           CV SECTION
+        ========================= */
+
+        .cv-box {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+        }
+
+        .cv-header {
+            padding: 20px 24px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cv-header h3 {
+            color: var(--navy);
+            font-size: 1rem;
+        }
+
+        .cv-header a {
+            color: var(--blue);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .cv-viewer {
+            width: 100%;
+            height: 850px;
+            border: none;
+            display: block;
+        }
+
+
+        /* =========================
+           CONTACT
+        ========================= */
+
+        .contact {
+            text-align: center;
+            background: var(--navy);
+            color: white;
+        }
+
+        .contact h2 {
+            font-family: "Source Serif 4", serif;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .contact p {
+            color: #bcccdc;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .contact-links {
+            margin-top: 24px;
+
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 22px;
+
+            font-size: 0.9rem;
+        }
+
+        .contact-links a:hover {
+            color: #93c5fd;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            background: #0b2033;
+            color: #829ab1;
+
+            text-align: center;
+
+            padding: 20px;
+
+            font-size: 0.78rem;
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 800px) {
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 60px 0;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .profile-card {
+                max-width: 400px;
+            }
+
+            .research-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills {
+                grid-template-columns: 1fr;
+            }
+
+            .cv-viewer {
+                height: 650px;
+            }
+        }
+
+    </style>
 </head>
+
 
 <body>
 
-    <h1>Siam Basher</h1>
 
-    <p>
-        B.Sc. in Computer Science and Engineering<br>
-        Khulna University of Engineering & Technology (KUET)
-    </p>
+<!-- =========================
+     NAVIGATION
+========================= -->
 
-    <hr>
+<nav>
+    <div class="container nav-container">
 
-    <h2>Curriculum Vitae</h2>
-
-    <p>
-        <a href="cv.pdf" target="_blank">
-            View / Download My CV
+        <a href="#" class="logo">
+            Siam Basher
         </a>
-    </p>
 
-    <iframe
-        src="cv.pdf"
-        width="100%"
-        height="900px"
-        style="border: none;">
-    </iframe>
+        <div class="nav-links">
+            <a href="#research">Research</a>
+            <a href="#projects">Projects</a>
+            <a href="#skills">Skills</a>
+            <a href="#cv">CV</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+    </div>
+</nav>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<header class="hero">
+
+    <div class="container hero-grid">
+
+        <div>
+
+            <div class="eyebrow">
+                Computer Science Undergraduate · KUET
+            </div>
+
+            <h1>
+                Siam Basher
+            </h1>
+
+            <h2>
+                Exploring Computer Vision, Machine Learning & Generative AI
+            </h2>
+
+            <p>
+                I am an undergraduate student in Computer Science and Engineering
+                at Khulna University of Engineering & Technology (KUET).
+                My interests lie in developing intelligent systems for visual
+                understanding, learning, and generative applications.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#cv" class="button button-primary">
+                    View My CV
+                </a>
+
+                <a href="cv.pdf"
+                   target="_blank"
+                   class="button button-secondary">
+                    Download CV
+                </a>
+
+                <a href="https://github.com/siambasher123"
+                   target="_blank"
+                   class="button button-secondary">
+                    GitHub
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="profile-card">
+
+            <div class="profile-initial">
+                SB
+            </div>
+
+            <h3>
+                Siam Basher
+            </h3>
+
+            <p>
+                B.Sc. in Computer Science and Engineering
+            </p>
+
+            <p>
+                Khulna University of Engineering & Technology
+            </p>
+
+            <div class="profile-info">
+
+                <strong>CGPA</strong><br>
+                3.61 / 4.00
+                <br><br>
+
+                <strong>Research Focus</strong><br>
+                Computer Vision · AI/ML · Generative AI
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- =========================
+     RESEARCH INTERESTS
+========================= -->
+
+<section id="research">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <h2>
+                Research Interests
+            </h2>
+
+            <p>
+                Areas I am particularly interested in exploring through
+                undergraduate research and future academic work.
+            </p>
+
+        </div>
+
+
+        <div class="research-grid">
+
+            <div class="research-item">
+                <h3>Computer Vision</h3>
+                <p>
+                    Visual understanding, image analysis, representation
+                    learning, and vision-based intelligent systems.
+                </p>
+            </div>
+
+            <div class="research-item">
+                <h3>Machine Learning</h3>
+                <p>
+                    Deep learning, representation learning, generalization,
+                    and robust model development.
+                </p>
+            </div>
+
+            <div class="research-item">
+                <h3>Generative AI</h3>
+                <p>
+                    Generative models, AI-generated media, multimodal learning,
+                    and emerging generative approaches.
+                </p>
+            </div>
+
+            <div class="research-item">
+                <h3>Vision Foundation Models</h3>
+                <p>
+                    Exploring foundation models and their adaptation to
+                    computer vision tasks.
+                </p>
+            </div>
+
+            <div class="research-item">
+                <h3>Image & Video Understanding</h3>
+                <p>
+                    Spatial-temporal representations and learning from
+                    image and video data.
+                </p>
+            </div>
+
+            <div class="research-item">
+                <h3>AI Systems</h3>
+                <p>
+                    Building practical intelligent systems that combine
+                    algorithms, software, and machine learning.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     RESEARCH / PROJECTS
+========================= -->
+
+<section id="projects" class="section-light">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <h2>
+                Selected Research & Projects
+            </h2>
+
+            <p>
+                A selection of academic, research-oriented, and technical
+                projects spanning AI, computer vision, software engineering,
+                and systems development.
+            </p>
+
+        </div>
+
+
+        <div class="project">
+
+            <div class="project-title">
+                <h3>
+                    AI-Generated Media & Video Analysis
+                </h3>
+
+                <span class="project-year">
+                    2026
+                </span>
+            </div>
+
+            <div class="project-tech">
+                Python · PyTorch · OpenCV · Computer Vision
+            </div>
+
+            <p>
+                Investigating deep learning approaches for analyzing
+                AI-generated and manipulated visual media using public
+                datasets and GPU-based experimentation.
+            </p>
+
+        </div>
+
+
+        <div class="project">
+
+            <div class="project-title">
+                <h3>
+                    Lab Monitoring System
+                </h3>
+
+                <span class="project-year">
+                    2026
+                </span>
+            </div>
+
+            <div class="project-tech">
+                Python · Software Engineering
+            </div>
+
+            <p>
+                Developed a centralized system for organizing laboratory
+                monitoring, assignments, and examination workflows.
+            </p>
+
+        </div>
+
+
+        <div class="project">
+
+            <div class="project-title">
+                <h3>
+                    Unity Compiler — Domain-Specific Language
+                </h3>
+
+                <span class="project-year">
+                    2026
+                </span>
+            </div>
+
+            <div class="project-tech">
+                C · Compiler Design · Unity
+            </div>
+
+            <p>
+                Developed a domain-specific compiler that translates
+                high-level game logic into Unity-compatible code,
+                applying compiler and language-processing concepts.
+            </p>
+
+        </div>
+
+
+        <div class="project">
+
+            <div class="project-title">
+                <h3>
+                    AI-Based Prison Break Game
+                </h3>
+
+                <span class="project-year">
+                    2026
+                </span>
+            </div>
+
+            <div class="project-tech">
+                Artificial Intelligence · Game Development
+            </div>
+
+            <p>
+                Developed an AI-driven game environment involving
+                algorithmic decision-making and competing agents.
+            </p>
+
+        </div>
+
+
+        <div class="project">
+
+            <div class="project-title">
+                <h3>
+                    Software & Database Applications
+                </h3>
+
+                <span class="project-year">
+                    2025–2026
+                </span>
+            </div>
+
+            <div class="project-tech">
+                PHP · Laravel · MySQL · Java · Swift
+            </div>
+
+            <p>
+                Built applications spanning e-commerce, database-driven
+                systems, portfolio applications, and desktop/mobile software.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     TECHNICAL SKILLS
+========================= -->
+
+<section id="skills">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <h2>
+                Technical Skills
+            </h2>
+
+        </div>
+
+
+        <div class="skills">
+
+            <div class="skill-row">
+                <strong>Programming</strong>
+                <span>
+                    Python, C++, C, Java, PHP, Swift
+                </span>
+            </div>
+
+            <div class="skill-row">
+                <strong>AI / ML / Computer Vision</strong>
+                <span>
+                    PyTorch, OpenCV, NumPy, Matplotlib,
+                    Machine Learning, Deep Learning
+                </span>
+            </div>
+
+            <div class="skill-row">
+                <strong>Web & Backend</strong>
+                <span>
+                    React, Next.js, Tailwind CSS, Laravel,
+                    MySQL, MongoDB
+                </span>
+            </div>
+
+            <div class="skill-row">
+                <strong>Tools & Platforms</strong>
+                <span>
+                    Git, GitHub, Linux/WSL, Docker,
+                    LaTeX, Jupyter, Kaggle
+                </span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PROFESSIONAL CREDENTIAL
+========================= -->
+
+<section class="section-light">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <h2>
+                Professional Credential
+            </h2>
+
+        </div>
+
+        <div class="project">
+
+            <div class="project-title">
+
+                <h3>
+                    ITEE Professional Engineering Certificate
+                </h3>
+
+                <span class="project-year">
+                    2026
+                </span>
+
+            </div>
+
+            <div class="project-tech">
+                Information Technology Engineers Examination (ITEE)
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     CV
+========================= -->
+
+<section id="cv">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <h2>
+                Curriculum Vitae
+            </h2>
+
+            <p>
+                For a detailed overview of my academic background,
+                research experience, projects, and technical skills,
+                please refer to my CV.
+            </p>
+
+        </div>
+
+
+        <div class="cv-box">
+
+            <div class="cv-header">
+
+                <h3>
+                    Siam Basher — Academic CV
+                </h3>
+
+                <a href="cv.pdf" target="_blank">
+                    Open PDF ↗
+                </a>
+
+            </div>
+
+
+            <iframe
+                class="cv-viewer"
+                src="cv.pdf#view=FitH"
+                title="Siam Basher Academic CV">
+            </iframe>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     CONTACT
+========================= -->
+
+<section id="contact" class="contact">
+
+    <div class="container">
+
+        <h2>
+            Let's Connect
+        </h2>
+
+        <p>
+            I am interested in undergraduate research opportunities,
+            academic collaborations, and projects related to Computer Vision,
+            Machine Learning, Generative AI, and related areas.
+        </p>
+
+
+        <div class="contact-links">
+
+            <a href="mailto:siambasher0009@gmail.com">
+                Email
+            </a>
+
+            <a href="https://github.com/siambasher123"
+               target="_blank">
+                GitHub
+            </a>
+
+            <a href="https://www.linkedin.com/in/siam-basher-9b15292a2/"
+               target="_blank">
+                LinkedIn
+            </a>
+
+            <a href="cv.pdf"
+               target="_blank">
+                CV
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    © 2026 Siam Basher · Khulna University of Engineering & Technology
+
+</footer>
+
 
 </body>
 </html>
+```
