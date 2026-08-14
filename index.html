@@ -1,1074 +1,732 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Siam Basher | Computer Science & Research</title>
-
-    <meta name="description"
-          content="Siam Basher — Computer Science undergraduate at KUET interested in Computer Vision, Machine Learning, Deep Learning and Generative AI.">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@500;600;700&display=swap"
-          rel="stylesheet">
-
-    <style>
-
-        /* =========================
-           GLOBAL
-        ========================= */
-
-        :root {
-            --navy: #102a43;
-            --blue: #2563eb;
-            --blue-dark: #1d4ed8;
-            --text: #243b53;
-            --muted: #627d98;
-            --light: #f7f9fc;
-            --border: #e5e7eb;
-            --white: #ffffff;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: "Inter", sans-serif;
-            color: var(--text);
-            background: var(--white);
-            line-height: 1.65;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        .container {
-            width: min(1100px, 92%);
-            margin: auto;
-        }
-
-
-        /* =========================
-           NAVIGATION
-        ========================= */
-
-        nav {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-
-            background: rgba(255, 255, 255, 0.96);
-            border-bottom: 1px solid var(--border);
-
-            backdrop-filter: blur(10px);
-        }
-
-        .nav-container {
-            height: 68px;
-
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .logo {
-            font-family: "Source Serif 4", serif;
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--navy);
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 28px;
-            font-size: 0.9rem;
-            color: var(--muted);
-        }
-
-        .nav-links a {
-            transition: 0.2s ease;
-        }
-
-        .nav-links a:hover {
-            color: var(--blue);
-        }
-
-
-        /* =========================
-           HERO
-        ========================= */
-
-        .hero {
-            background: linear-gradient(
-                180deg,
-                #f7faff 0%,
-                #ffffff 100%
-            );
-
-            padding: 90px 0 80px;
-        }
-
-        .hero-grid {
-            display: grid;
-            grid-template-columns: 1fr 300px;
-            gap: 70px;
-            align-items: center;
-        }
-
-        .eyebrow {
-            font-size: 0.85rem;
-            font-weight: 600;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--blue);
-            margin-bottom: 14px;
-        }
-
-        .hero h1 {
-            font-family: "Source Serif 4", serif;
-            font-size: clamp(3rem, 6vw, 4.8rem);
-            line-height: 1.05;
-            color: var(--navy);
-            margin-bottom: 18px;
-        }
-
-        .hero h2 {
-            font-size: 1.25rem;
-            font-weight: 500;
-            color: var(--text);
-            margin-bottom: 18px;
-        }
-
-        .hero p {
-            max-width: 680px;
-            color: var(--muted);
-            font-size: 1.02rem;
-        }
-
-        .hero-buttons {
-            margin-top: 30px;
-
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .button {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-
-            padding: 11px 20px;
-
-            border-radius: 7px;
-
-            font-size: 0.9rem;
-            font-weight: 600;
-
-            transition: 0.2s ease;
-        }
-
-        .button-primary {
-            background: var(--navy);
-            color: white;
-        }
-
-        .button-primary:hover {
-            background: #173f63;
-            transform: translateY(-1px);
-        }
-
-        .button-secondary {
-            border: 1px solid #cbd5e1;
-            background: white;
-            color: var(--navy);
-        }
-
-        .button-secondary:hover {
-            border-color: var(--blue);
-            color: var(--blue);
-        }
-
-
-        /* =========================
-           PROFILE CARD
-        ========================= */
-
-        .profile-card {
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 28px;
-
-            box-shadow: 0 12px 35px rgba(15, 23, 42, 0.07);
-        }
-
-        .profile-initial {
-            width: 76px;
-            height: 76px;
-
-            border-radius: 50%;
-
-            background: var(--navy);
-            color: white;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            font-family: "Source Serif 4", serif;
-            font-size: 2rem;
-            font-weight: 700;
-
-            margin-bottom: 20px;
-        }
-
-        .profile-card h3 {
-            color: var(--navy);
-            margin-bottom: 5px;
-        }
-
-        .profile-card p {
-            font-size: 0.88rem;
-            color: var(--muted);
-        }
-
-        .profile-info {
-            margin-top: 20px;
-            padding-top: 18px;
-            border-top: 1px solid var(--border);
-
-            font-size: 0.85rem;
-            color: var(--muted);
-        }
-
-
-        /* =========================
-           SECTIONS
-        ========================= */
-
-        section {
-            padding: 72px 0;
-        }
-
-        .section-light {
-            background: var(--light);
-        }
-
-        .section-heading {
-            margin-bottom: 34px;
-        }
-
-        .section-heading h2 {
-            font-family: "Source Serif 4", serif;
-            color: var(--navy);
-            font-size: 2rem;
-            margin-bottom: 8px;
-        }
-
-        .section-heading p {
-            color: var(--muted);
-            max-width: 700px;
-        }
-
-
-        /* =========================
-           RESEARCH INTERESTS
-        ========================= */
-
-        .research-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
-        }
-
-        .research-item {
-            background: white;
-            border: 1px solid var(--border);
-            padding: 22px;
-            border-radius: 10px;
-        }
-
-        .research-item h3 {
-            font-size: 1rem;
-            color: var(--navy);
-            margin-bottom: 6px;
-        }
-
-        .research-item p {
-            font-size: 0.87rem;
-            color: var(--muted);
-        }
-
-
-        /* =========================
-           RESEARCH / PROJECTS
-        ========================= */
-
-        .project {
-            padding: 25px 0;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .project:last-child {
-            border-bottom: none;
-        }
-
-        .project-title {
-            display: flex;
-            justify-content: space-between;
-            gap: 20px;
-        }
-
-        .project h3 {
-            color: var(--navy);
-            font-size: 1.08rem;
-        }
-
-        .project-year {
-            color: var(--muted);
-            font-size: 0.85rem;
-            white-space: nowrap;
-        }
-
-        .project-tech {
-            margin: 5px 0 8px;
-            color: var(--blue);
-            font-size: 0.82rem;
-            font-weight: 600;
-        }
-
-        .project p {
-            color: var(--muted);
-            font-size: 0.9rem;
-            max-width: 850px;
-        }
-
-
-        /* =========================
-           SKILLS
-        ========================= */
-
-        .skills {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 18px 45px;
-        }
-
-        .skill-row {
-            padding: 15px 0;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .skill-row strong {
-            display: block;
-            color: var(--navy);
-            margin-bottom: 4px;
-        }
-
-        .skill-row span {
-            color: var(--muted);
-            font-size: 0.9rem;
-        }
-
-
-        /* =========================
-           CV SECTION
-        ========================= */
-
-        .cv-box {
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
-        }
-
-        .cv-header {
-            padding: 20px 24px;
-
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-
-            border-bottom: 1px solid var(--border);
-        }
-
-        .cv-header h3 {
-            color: var(--navy);
-            font-size: 1rem;
-        }
-
-        .cv-header a {
-            color: var(--blue);
-            font-size: 0.85rem;
-            font-weight: 600;
-        }
-
-        .cv-viewer {
-            width: 100%;
-            height: 850px;
-            border: none;
-            display: block;
-        }
-
-
-        /* =========================
-           CONTACT
-        ========================= */
-
-        .contact {
-            text-align: center;
-            background: var(--navy);
-            color: white;
-        }
-
-        .contact h2 {
-            font-family: "Source Serif 4", serif;
-            font-size: 2.2rem;
-            margin-bottom: 10px;
-        }
-
-        .contact p {
-            color: #bcccdc;
-            max-width: 650px;
-            margin: auto;
-        }
-
-        .contact-links {
-            margin-top: 24px;
-
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 22px;
-
-            font-size: 0.9rem;
-        }
-
-        .contact-links a:hover {
-            color: #93c5fd;
-        }
-
-
-        /* =========================
-           FOOTER
-        ========================= */
-
-        footer {
-            background: #0b2033;
-            color: #829ab1;
-
-            text-align: center;
-
-            padding: 20px;
-
-            font-size: 0.78rem;
-        }
-
-
-        /* =========================
-           MOBILE
-        ========================= */
-
-        @media (max-width: 800px) {
-
-            .nav-links {
-                display: none;
-            }
-
-            .hero {
-                padding: 60px 0;
-            }
-
-            .hero-grid {
-                grid-template-columns: 1fr;
-                gap: 35px;
-            }
-
-            .profile-card {
-                max-width: 400px;
-            }
-
-            .research-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .skills {
-                grid-template-columns: 1fr;
-            }
-
-            .cv-viewer {
-                height: 650px;
-            }
-        }
-
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siam Basher · CS & Research</title>
+  <meta name="description" content="Siam Basher — Computer Science undergraduate at KUET, exploring Computer Vision, ML, Deep Learning & Generative AI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <style>
+    /* ----- reset & base ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #f5f9ff;
+      --surface: #ffffff;
+      --navy: #0a2942;
+      --navy-light: #1a3f5c;
+      --blue: #2b6ef0;
+      --blue-soft: #e6f0ff;
+      --text: #1a2d44;
+      --muted: #4d667e;
+      --border: #dde6f0;
+      --shadow: 0 20px 40px -12px rgba(10, 41, 66, 0.12);
+      --radius: 24px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ----- navigation ----- */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(221, 230, 240, 0.5);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .logo {
+      font-family: "Playfair Display", serif;
+      font-weight: 700;
+      font-size: 1.6rem;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      transition: 0.2s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: var(--blue);
+      transition: 0.25s;
+    }
+
+    .nav-links a:hover {
+      color: var(--navy);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* ----- hero ----- */
+    .hero {
+      padding: 64px 0 56px;
+      background: radial-gradient(ellipse at 70% 20%, #e6f0ff, #ffffff 70%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--blue);
+      background: var(--blue-soft);
+      display: inline-block;
+      padding: 4px 16px;
+      border-radius: 40px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(3rem, 6vw, 4.8rem);
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--navy);
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h2 {
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: var(--navy-light);
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      max-width: 540px;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .hero-buttons {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 12px 26px;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: 0.25s;
+      background: white;
+      border: 1px solid var(--border);
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      border: 1px solid var(--navy);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(10, 41, 66, 0.18);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+      background: white;
+      transform: translateY(-2px);
+    }
+
+    /* ----- profile card with image ----- */
+    .profile-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 28px 24px 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      transition: 0.25s;
+      text-align: center;
+    }
+
+    .profile-card:hover {
+      box-shadow: 0 32px 52px -16px rgba(10, 41, 66, 0.18);
+    }
+
+    .profile-image {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid white;
+      box-shadow: 0 8px 20px rgba(10, 41, 66, 0.10);
+      margin: 0 auto 14px;
+      display: block;
+      background: #dde6f0;
+    }
+
+    .profile-card h3 {
+      font-size: 1.3rem;
+      color: var(--navy);
+    }
+
+    .profile-card .sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 2px;
+    }
+
+    .profile-divider {
+      margin: 18px 0 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .profile-info-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding: 4px 0;
+    }
+
+    .profile-info-row strong {
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    /* ----- sections ----- */
+    section {
+      padding: 72px 0;
+    }
+
+    .section-alt {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-heading {
+      margin-bottom: 40px;
+    }
+
+    .section-heading h2 {
+      font-family: "Playfair Display", serif;
+      font-size: 2.2rem;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      max-width: 640px;
+      margin-top: 6px;
+    }
+
+    /* research grid */
+    .research-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .research-item {
+      background: var(--bg);
+      border-radius: 16px;
+      padding: 22px 20px;
+      border: 1px solid var(--border);
+      transition: 0.2s;
+    }
+
+    .research-item:hover {
+      background: white;
+      border-color: var(--blue);
+      box-shadow: 0 8px 20px -8px rgba(43, 110, 240, 0.10);
+    }
+
+    .research-item h3 {
+      font-size: 1rem;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .research-item p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* projects */
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .project {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project:last-child {
+      border-bottom: none;
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .project-header h3 {
+      font-size: 1.1rem;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .project-year {
+      color: var(--muted);
+      font-size: 0.8rem;
+      background: var(--bg);
+      padding: 2px 14px;
+      border-radius: 40px;
+    }
+
+    .project-tech {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--blue);
+      margin: 4px 0 8px;
+    }
+
+    .project p {
+      color: var(--muted);
+      font-size: 0.93rem;
+      max-width: 780px;
+    }
+
+    /* skills */
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4px 40px;
+    }
+
+    .skill-item {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .skill-item strong {
+      display: block;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .skill-item span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* ----- CV section (better PDF embedding) ----- */
+    .cv-box {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .cv-header {
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .cv-header h3 {
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .cv-header .cv-actions {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .cv-header .cv-actions a {
+      color: var(--blue);
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+
+    .cv-header .cv-actions a:hover {
+      color: var(--navy);
+    }
+
+    .cv-viewer {
+      width: 100%;
+      height: 780px;
+      border: none;
+      display: block;
+      background: #f0f4fa;
+    }
+
+    .cv-fallback {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 780px;
+      background: #f0f4fa;
+      color: var(--muted);
+      padding: 40px;
+      text-align: center;
+      border: none;
+    }
+
+    .cv-fallback .pdf-icon {
+      font-size: 4rem;
+      margin-bottom: 16px;
+      opacity: 0.5;
+    }
+
+    .cv-fallback a {
+      color: var(--blue);
+      font-weight: 600;
+      border-bottom: 2px solid var(--blue);
+      padding-bottom: 2px;
+      margin-top: 8px;
+    }
+
+    /* ----- contact ----- */
+    .contact {
+      background: var(--navy);
+      color: white;
+      text-align: center;
+    }
+
+    .contact h2 {
+      font-family: "Playfair Display", serif;
+      font-size: 2.4rem;
+      margin-bottom: 8px;
+    }
+
+    .contact p {
+      color: #b7cddf;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .contact-links {
+      margin-top: 28px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 28px;
+      font-size: 0.95rem;
+    }
+
+    .contact-links a {
+      font-weight: 500;
+      transition: 0.2s;
+      border-bottom: 1px solid transparent;
+    }
+
+    .contact-links a:hover {
+      color: #9ac4ff;
+      border-bottom-color: #9ac4ff;
+    }
+
+    footer {
+      background: #07202e;
+      color: #80a0b9;
+      text-align: center;
+      padding: 24px;
+      font-size: 0.8rem;
+      letter-spacing: 0.02em;
+    }
+
+    /* ----- responsive ----- */
+    @media (max-width: 840px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .research-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .skill-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .cv-viewer,
+      .cv-fallback {
+        height: 520px;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .research-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cv-viewer,
+      .cv-fallback {
+        height: 400px;
+      }
+
+      .profile-image {
+        width: 100px;
+        height: 100px;
+      }
+    }
+  </style>
 </head>
-
-
 <body>
 
-
-<!-- =========================
-     NAVIGATION
-========================= -->
-
 <nav>
-    <div class="container nav-container">
-
-        <a href="#" class="logo">
-            Siam Basher
-        </a>
-
-        <div class="nav-links">
-            <a href="#research">Research</a>
-            <a href="#projects">Projects</a>
-            <a href="#skills">Skills</a>
-            <a href="#cv">CV</a>
-            <a href="#contact">Contact</a>
-        </div>
-
+  <div class="container nav-inner">
+    <a href="#" class="logo">Siam Basher</a>
+    <div class="nav-links">
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#cv">CV</a>
+      <a href="#contact">Contact</a>
     </div>
+  </div>
 </nav>
 
-
-<!-- =========================
-     HERO
-========================= -->
-
+<!-- ===== HERO ===== -->
 <header class="hero">
-
-    <div class="container hero-grid">
-
-        <div>
-
-            <div class="eyebrow">
-                Computer Science Undergraduate · KUET
-            </div>
-
-            <h1>
-                Siam Basher
-            </h1>
-
-            <h2>
-                Exploring Computer Vision, Machine Learning & Generative AI
-            </h2>
-
-            <p>
-                I am an undergraduate student in Computer Science and Engineering
-                at Khulna University of Engineering & Technology (KUET).
-                My interests lie in developing intelligent systems for visual
-                understanding, learning, and generative applications.
-            </p>
-
-            <div class="hero-buttons">
-
-                <a href="#cv" class="button button-primary">
-                    View My CV
-                </a>
-
-                <a href="cv.pdf"
-                   target="_blank"
-                   class="button button-secondary">
-                    Download CV
-                </a>
-
-                <a href="https://github.com/siambasher123"
-                   target="_blank"
-                   class="button button-secondary">
-                    GitHub
-                </a>
-
-            </div>
-
-        </div>
-
-
-        <div class="profile-card">
-
-            <div class="profile-initial">
-                SB
-            </div>
-
-            <h3>
-                Siam Basher
-            </h3>
-
-            <p>
-                B.Sc. in Computer Science and Engineering
-            </p>
-
-            <p>
-                Khulna University of Engineering & Technology
-            </p>
-
-            <div class="profile-info">
-
-                <strong>CGPA</strong><br>
-                3.61 / 4.00
-                <br><br>
-
-                <strong>Research Focus</strong><br>
-                Computer Vision · AI/ML · Generative AI
-
-            </div>
-
-        </div>
-
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">Computer Science · KUET</div>
+      <h1>Siam Basher</h1>
+      <h2>Exploring Computer Vision, ML &amp; Generative AI</h2>
+      <p>Undergraduate at Khulna University of Engineering &amp; Technology. Building intelligent systems for visual understanding and generative applications.</p>
+      <div class="hero-buttons">
+        <a href="#cv" class="btn btn-primary">View CV</a>
+        <a href="cv.pdf" target="_blank" class="btn btn-outline">Download PDF</a>
+        <a href="https://github.com/siambasher123" target="_blank" class="btn btn-outline">GitHub</a>
+      </div>
     </div>
 
+    <!-- profile card with image -->
+    <div class="profile-card">
+      <img class="profile-image" src="image.jpg" alt="Siam Basher" />
+      <h3>Siam Basher</h3>
+      <div class="sub">B.Sc. Computer Science &amp; Engineering</div>
+      <div class="sub">KUET</div>
+      <div class="profile-divider"></div>
+      <div class="profile-info-row"><strong>CGPA</strong> 3.61 / 4.00</div>
+      <div class="profile-info-row"><strong>Focus</strong> Computer Vision · AI/ML · GenAI</div>
+    </div>
+  </div>
 </header>
 
-
-<!-- =========================
-     RESEARCH INTERESTS
-========================= -->
-
+<!-- ===== RESEARCH ===== -->
 <section id="research">
-
-    <div class="container">
-
-        <div class="section-heading">
-
-            <h2>
-                Research Interests
-            </h2>
-
-            <p>
-                Areas I am particularly interested in exploring through
-                undergraduate research and future academic work.
-            </p>
-
-        </div>
-
-
-        <div class="research-grid">
-
-            <div class="research-item">
-                <h3>Computer Vision</h3>
-                <p>
-                    Visual understanding, image analysis, representation
-                    learning, and vision-based intelligent systems.
-                </p>
-            </div>
-
-            <div class="research-item">
-                <h3>Machine Learning</h3>
-                <p>
-                    Deep learning, representation learning, generalization,
-                    and robust model development.
-                </p>
-            </div>
-
-            <div class="research-item">
-                <h3>Generative AI</h3>
-                <p>
-                    Generative models, AI-generated media, multimodal learning,
-                    and emerging generative approaches.
-                </p>
-            </div>
-
-            <div class="research-item">
-                <h3>Vision Foundation Models</h3>
-                <p>
-                    Exploring foundation models and their adaptation to
-                    computer vision tasks.
-                </p>
-            </div>
-
-            <div class="research-item">
-                <h3>Image & Video Understanding</h3>
-                <p>
-                    Spatial-temporal representations and learning from
-                    image and video data.
-                </p>
-            </div>
-
-            <div class="research-item">
-                <h3>AI Systems</h3>
-                <p>
-                    Building practical intelligent systems that combine
-                    algorithms, software, and machine learning.
-                </p>
-            </div>
-
-        </div>
-
+  <div class="container">
+    <div class="section-heading">
+      <h2>Research Interests</h2>
+      <p>Areas I'm excited to explore through undergraduate research and future academic work.</p>
     </div>
-
+    <div class="research-grid">
+      <div class="research-item"><h3>Computer Vision</h3><p>Visual understanding, representation learning, vision-based systems.</p></div>
+      <div class="research-item"><h3>Machine Learning</h3><p>Deep learning, generalization, robust model development.</p></div>
+      <div class="research-item"><h3>Generative AI</h3><p>Generative models, multimodal learning, AI-generated media.</p></div>
+      <div class="research-item"><h3>Vision Foundation Models</h3><p>Adaptation of foundation models for computer vision tasks.</p></div>
+      <div class="research-item"><h3>Image &amp; Video Understanding</h3><p>Spatial-temporal representations and learning from visual data.</p></div>
+      <div class="research-item"><h3>AI Systems</h3><p>Practical intelligent systems combining algorithms and software.</p></div>
+    </div>
+  </div>
 </section>
 
-
-<!-- =========================
-     RESEARCH / PROJECTS
-========================= -->
-
-<section id="projects" class="section-light">
-
-    <div class="container">
-
-        <div class="section-heading">
-
-            <h2>
-                Selected Research & Projects
-            </h2>
-
-            <p>
-                A selection of academic, research-oriented, and technical
-                projects spanning AI, computer vision, software engineering,
-                and systems development.
-            </p>
-
-        </div>
-
-
-        <div class="project">
-
-            <div class="project-title">
-                <h3>
-                    AI-Generated Media & Video Analysis
-                </h3>
-
-                <span class="project-year">
-                    2026
-                </span>
-            </div>
-
-            <div class="project-tech">
-                Python · PyTorch · OpenCV · Computer Vision
-            </div>
-
-            <p>
-                Investigating deep learning approaches for analyzing
-                AI-generated and manipulated visual media using public
-                datasets and GPU-based experimentation.
-            </p>
-
-        </div>
-
-
-        <div class="project">
-
-            <div class="project-title">
-                <h3>
-                    Lab Monitoring System
-                </h3>
-
-                <span class="project-year">
-                    2026
-                </span>
-            </div>
-
-            <div class="project-tech">
-                Python · Software Engineering
-            </div>
-
-            <p>
-                Developed a centralized system for organizing laboratory
-                monitoring, assignments, and examination workflows.
-            </p>
-
-        </div>
-
-
-        <div class="project">
-
-            <div class="project-title">
-                <h3>
-                    Unity Compiler — Domain-Specific Language
-                </h3>
-
-                <span class="project-year">
-                    2026
-                </span>
-            </div>
-
-            <div class="project-tech">
-                C · Compiler Design · Unity
-            </div>
-
-            <p>
-                Developed a domain-specific compiler that translates
-                high-level game logic into Unity-compatible code,
-                applying compiler and language-processing concepts.
-            </p>
-
-        </div>
-
-
-        <div class="project">
-
-            <div class="project-title">
-                <h3>
-                    AI-Based Prison Break Game
-                </h3>
-
-                <span class="project-year">
-                    2026
-                </span>
-            </div>
-
-            <div class="project-tech">
-                Artificial Intelligence · Game Development
-            </div>
-
-            <p>
-                Developed an AI-driven game environment involving
-                algorithmic decision-making and competing agents.
-            </p>
-
-        </div>
-
-
-        <div class="project">
-
-            <div class="project-title">
-                <h3>
-                    Software & Database Applications
-                </h3>
-
-                <span class="project-year">
-                    2025–2026
-                </span>
-            </div>
-
-            <div class="project-tech">
-                PHP · Laravel · MySQL · Java · Swift
-            </div>
-
-            <p>
-                Built applications spanning e-commerce, database-driven
-                systems, portfolio applications, and desktop/mobile software.
-            </p>
-
-        </div>
-
+<!-- ===== PROJECTS ===== -->
+<section id="projects" class="section-alt">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Selected Research &amp; Projects</h2>
+      <p>Academic and technical projects spanning AI, computer vision, software engineering, and systems.</p>
     </div>
-
+    <div class="project-list">
+      <div class="project">
+        <div class="project-header"><h3>AI-Generated Media &amp; Video Analysis</h3><span class="project-year">2026</span></div>
+        <div class="project-tech">Python · PyTorch · OpenCV · Computer Vision</div>
+        <p>Deep learning approaches for analyzing AI-generated and manipulated visual media using public datasets and GPU experimentation.</p>
+      </div>
+      <div class="project">
+        <div class="project-header"><h3>Lab Monitoring System</h3><span class="project-year">2026</span></div>
+        <div class="project-tech">Python · Software Engineering</div>
+        <p>Centralized system for organizing laboratory monitoring, assignments, and examination workflows.</p>
+      </div>
+      <div class="project">
+        <div class="project-header"><h3>Unity Compiler — DSL</h3><span class="project-year">2026</span></div>
+        <div class="project-tech">C · Compiler Design · Unity</div>
+        <p>Domain-specific compiler translating high-level game logic into Unity-compatible code.</p>
+      </div>
+      <div class="project">
+        <div class="project-header"><h3>AI-Based Prison Break Game</h3><span class="project-year">2026</span></div>
+        <div class="project-tech">Artificial Intelligence · Game Dev</div>
+        <p>AI-driven game environment with algorithmic decision-making and competing agents.</p>
+      </div>
+      <div class="project">
+        <div class="project-header"><h3>Software &amp; Database Applications</h3><span class="project-year">2025–2026</span></div>
+        <div class="project-tech">PHP · Laravel · MySQL · Java · Swift</div>
+        <p>E-commerce, database-driven systems, portfolio apps, and desktop/mobile software.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
-
-<!-- =========================
-     TECHNICAL SKILLS
-========================= -->
-
+<!-- ===== SKILLS ===== -->
 <section id="skills">
-
-    <div class="container">
-
-        <div class="section-heading">
-
-            <h2>
-                Technical Skills
-            </h2>
-
-        </div>
-
-
-        <div class="skills">
-
-            <div class="skill-row">
-                <strong>Programming</strong>
-                <span>
-                    Python, C++, C, Java, PHP, Swift
-                </span>
-            </div>
-
-            <div class="skill-row">
-                <strong>AI / ML / Computer Vision</strong>
-                <span>
-                    PyTorch, OpenCV, NumPy, Matplotlib,
-                    Machine Learning, Deep Learning
-                </span>
-            </div>
-
-            <div class="skill-row">
-                <strong>Web & Backend</strong>
-                <span>
-                    React, Next.js, Tailwind CSS, Laravel,
-                    MySQL, MongoDB
-                </span>
-            </div>
-
-            <div class="skill-row">
-                <strong>Tools & Platforms</strong>
-                <span>
-                    Git, GitHub, Linux/WSL, Docker,
-                    LaTeX, Jupyter, Kaggle
-                </span>
-            </div>
-
-        </div>
-
+  <div class="container">
+    <div class="section-heading"><h2>Technical Skills</h2></div>
+    <div class="skill-grid">
+      <div class="skill-item"><strong>Programming</strong><span>Python, C++, C, Java, PHP, Swift</span></div>
+      <div class="skill-item"><strong>AI / ML / Vision</strong><span>PyTorch, OpenCV, NumPy, Matplotlib, Deep Learning</span></div>
+      <div class="skill-item"><strong>Web &amp; Backend</strong><span>React, Next.js, Tailwind, Laravel, MySQL, MongoDB</span></div>
+      <div class="skill-item"><strong>Tools &amp; Platforms</strong><span>Git, GitHub, Linux/WSL, Docker, LaTeX, Jupyter, Kaggle</span></div>
     </div>
-
+  </div>
 </section>
 
-
-<!-- =========================
-     PROFESSIONAL CREDENTIAL
-========================= -->
-
-<section class="section-light">
-
-    <div class="container">
-
-        <div class="section-heading">
-
-            <h2>
-                Professional Credential
-            </h2>
-
-        </div>
-
-        <div class="project">
-
-            <div class="project-title">
-
-                <h3>
-                    ITEE Professional Engineering Certificate
-                </h3>
-
-                <span class="project-year">
-                    2026
-                </span>
-
-            </div>
-
-            <div class="project-tech">
-                Information Technology Engineers Examination (ITEE)
-            </div>
-
-        </div>
-
+<!-- ===== CREDENTIAL ===== -->
+<section class="section-alt">
+  <div class="container">
+    <div class="section-heading"><h2>Professional Credential</h2></div>
+    <div class="project" style="border-bottom: none; padding-top: 8px;">
+      <div class="project-header"><h3>ITEE Professional Engineering Certificate</h3><span class="project-year">2026</span></div>
+      <div class="project-tech">Information Technology Engineers Examination (ITEE)</div>
     </div>
-
+  </div>
 </section>
 
-
-<!-- =========================
-     CV
-========================= -->
-
+<!-- ===== CV ===== -->
 <section id="cv">
-
-    <div class="container">
-
-        <div class="section-heading">
-
-            <h2>
-                Curriculum Vitae
-            </h2>
-
-            <p>
-                For a detailed overview of my academic background,
-                research experience, projects, and technical skills,
-                please refer to my CV.
-            </p>
-
-        </div>
-
-
-        <div class="cv-box">
-
-            <div class="cv-header">
-
-                <h3>
-                    Siam Basher — Academic CV
-                </h3>
-
-                <a href="cv.pdf" target="_blank">
-                    Open PDF ↗
-                </a>
-
-            </div>
-
-
-            <iframe
-                class="cv-viewer"
-                src="cv.pdf#view=FitH"
-                title="Siam Basher Academic CV">
-            </iframe>
-
-        </div>
-
+  <div class="container">
+    <div class="section-heading">
+      <h2>Curriculum Vitae</h2>
+      <p>Detailed overview of my academic background, research, projects, and technical skills.</p>
     </div>
-
+    <div class="cv-box">
+      <div class="cv-header">
+        <h3>Siam Basher — Academic CV</h3>
+        <div class="cv-actions">
+          <a href="cv.pdf" target="_blank">📄 Open PDF</a>
+          <a href="cv.pdf" download>⬇ Download</a>
+        </div>
+      </div>
+      <!-- PDF embed with fallback -->
+      <object class="cv-viewer" data="cv.pdf#toolbar=1&navpanes=1&view=FitH" type="application/pdf">
+        <div class="cv-fallback">
+          <div class="pdf-icon">📄</div>
+          <p><strong>Your browser can't display the PDF directly.</strong><br />
+          Please use the buttons above to open or download the file.</p>
+          <a href="cv.pdf" target="_blank">Open PDF in new tab →</a>
+        </div>
+      </object>
+    </div>
+  </div>
 </section>
 
-
-<!-- =========================
-     CONTACT
-========================= -->
-
+<!-- ===== CONTACT ===== -->
 <section id="contact" class="contact">
-
-    <div class="container">
-
-        <h2>
-            Let's Connect
-        </h2>
-
-        <p>
-            I am interested in undergraduate research opportunities,
-            academic collaborations, and projects related to Computer Vision,
-            Machine Learning, Generative AI, and related areas.
-        </p>
-
-
-        <div class="contact-links">
-
-            <a href="mailto:siambasher0009@gmail.com">
-                Email
-            </a>
-
-            <a href="https://github.com/siambasher123"
-               target="_blank">
-                GitHub
-            </a>
-
-            <a href="https://www.linkedin.com/in/siam-basher-9b15292a2/"
-               target="_blank">
-                LinkedIn
-            </a>
-
-            <a href="cv.pdf"
-               target="_blank">
-                CV
-            </a>
-
-        </div>
-
+  <div class="container">
+    <h2>Let's Connect</h2>
+    <p>Open to undergraduate research, academic collaborations, and projects in Computer Vision, ML, Generative AI, and beyond.</p>
+    <div class="contact-links">
+      <a href="mailto:siambasher0009@gmail.com">Email</a>
+      <a href="https://github.com/siambasher123" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com/in/siam-basher-9b15292a2/" target="_blank">LinkedIn</a>
+      <a href="cv.pdf" target="_blank">CV</a>
     </div>
-
+  </div>
 </section>
-
-
-<!-- =========================
-     FOOTER
-========================= -->
 
 <footer>
-
-    © 2026 Siam Basher · Khulna University of Engineering & Technology
-
+  © 2026 Siam Basher · Khulna University of Engineering &amp; Technology
 </footer>
-
 
 </body>
 </html>
-```
